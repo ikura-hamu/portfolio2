@@ -7,10 +7,10 @@
 @import "./link-card.css";
 
 @theme {
-  --color-primary: #0f71f2;
-  --color-secondary: #a0a8df;
-  --color-background: #e6f4f1;
-  --color-accent: #eee8a9;
+  --color-primary: #0075c2;
+  --color-secondary: #60a9fb;
+  --color-background: #ddf2ff;
+  --color-accent: #dca11d;
   --spacing-s1: 4px;
   --spacing-s2: 8px;
   --spacing-s3: 12px;
@@ -26,7 +26,6 @@ html {
 }
 
 html[data-theme="dark"] {
-  --color-secondary: #c7d2fe;
   --color-background: #011627;
   --shadow-card:
     0 2px 6px rgb(0 0 0 / 25%), 0 8px 24px rgb(0 0 0 / 33%),

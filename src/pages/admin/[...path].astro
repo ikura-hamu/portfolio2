@@ -4,6 +4,7 @@
  * Rendered on demand so the middleware can gate it, while the public site
  * stays fully static.
  */
+import manifest from "../../../public/admin-manifest.webmanifest?raw";
 import AdminApp from "@/components/admin/AdminApp.vue";
 import "@/styles/global.css";
 import "@/styles/admin.css";
@@ -31,7 +32,7 @@ if (!Astro.locals.user) {
     <link rel="apple-touch-icon" href="/admin-icons/apple-touch-icon.png" />
     <!-- Scoped to /admin/ so the public site is never treated as an app. -->
     <link rel="manifest" href="/admin-manifest.webmanifest" />
-    <meta name="theme-color" content="#0075c2" />
+    <meta name="theme-color" content={JSON.parse(manifest).theme_color} />
     <script is:inline>
       (function () {
         const saved = localStorage.getItem("theme");

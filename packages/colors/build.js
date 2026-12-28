@@ -3,7 +3,7 @@ import { shared, light, dark } from "./index.js";
 
 function block(selector, palette) {
   const declarations = Object.entries(palette)
-    .map(([key, value]) => `  --color-${key}: ${value};`)
+    .map(([key, value]) => `  --ikura-hamu-${key}: ${value};`)
     .join("\n");
   return `${selector} {\n${declarations}\n}\n`;
 }
@@ -12,18 +12,24 @@ const overrides = Object.fromEntries(
   Object.entries(dark).filter(([key, value]) => light[key] !== value),
 );
 
-for (const [file, selector] of [
-  ["colors.css", ":root"],
-  ["tailwind.css", "@theme static"],
-]) {
-  writeFileSync(
-    new URL(file, import.meta.url),
-    "/* Generated from index.js */\n" +
-      block(selector, light) +
-      "\n" +
-      block(':root[data-theme="dark"]', overrides),
-  );
-}
+const banner = "/* Generated from index.js */\n";
+writeFileSync(
+  new URL("colors.css", import.meta.url),
+  banner +
+    block(":root", light) +
+    "\n" +
+    block(':root[data-theme="dark"]', overrides),
+);
+
+const utilities = Object.keys(light).map(
+  (key) => `  --color-ikura-hamu-${key}: var(--ikura-hamu-${key});`,
+);
+writeFileSync(
+  new URL("tailwind.css", import.meta.url),
+  banner +
+    '@import "./colors.css";\n\n' +
+    `@theme inline {\n${utilities.join("\n")}\n}\n`,
+);
 
 const types = Object.entries({ shared, light, dark }).map(([name, colors]) => {
   const fields = Object.entries(colors).map(

@@ -12,12 +12,12 @@ npm install @ikura-hamu/colors
 @import "@ikura-hamu/colors/colors.css";
 
 body {
-  color: var(--color-foreground);
-  background: var(--color-background);
+  color: var(--ikura-hamu-foreground);
+  background: var(--ikura-hamu-background);
 }
 ```
 
-Tailwind CSS v4 ではこちらを読み込むと、bg-primary や text-foreground なども使えます。
+Tailwind CSS v4 ではこちらを読み込むと、bg-ikura-hamu-primary や text-ikura-hamu-foreground なども使えます。
 
 ```css
 @import "tailwindcss";

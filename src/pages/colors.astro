@@ -1,4 +1,6 @@
 ---
+import { Icon } from "astro-icon/components";
+import { name as packageName } from "../../packages/colors/package.json";
 import ColorCopy from "@/components/ColorCopy.astro";
 import BaseHead from "@/components/BaseHead.astro";
 import Footer from "@/components/Footer.astro";
@@ -6,6 +8,9 @@ import Header from "@/components/Header.astro";
 import { SITE_TITLE } from "@/consts";
 import { shared, light, dark } from "../../packages/colors";
 
+const managers = ["pnpm", "npm", "yarn", "bun"];
+const command = (manager: string) =>
+  `${manager} ${manager === "npm" ? "install" : "add"} ${packageName}`;
 const modes = [
   { name: "Light", palette: light },
   { name: "Dark", palette: dark },
@@ -63,11 +68,52 @@ const modes = [
           ))}
         </div>
       </section>
+      <section>
+        <h2>インストール</h2>
+        <article class="install">
+          <div role="group" aria-label="パッケージマネージャー">
+            {managers.map((manager, index) => (
+              <button
+                data-command={command(manager)}
+                aria-pressed={index === 0 ? "true" : "false"}
+              >
+                {manager}
+              </button>
+            ))}
+          </div>
+          <button
+            id="install-copy"
+            data-copy={command(managers[0])}
+            aria-label="インストールコマンドをコピー"
+          >
+            <code>{command(managers[0])}</code>
+            <Icon
+              name="ri:file-copy-line"
+              width={18}
+              height={18}
+              aria-hidden="true"
+            />
+          </button>
+        </article>
+      </section>
       <div role="status" id="copy-status"></div>
     </main>
     <Footer />
     <script>
       const status = document.querySelector("#copy-status")!;
+      const install =
+        document.querySelector<HTMLButtonElement>("#install-copy")!;
+      const managers =
+        document.querySelectorAll<HTMLButtonElement>("[data-command]");
+      for (const manager of managers) {
+        manager.addEventListener("click", () => {
+          for (const other of managers)
+            other.setAttribute("aria-pressed", String(other === manager));
+          const command = manager.dataset.command!;
+          install.dataset.copy = command;
+          install.querySelector("code")!.textContent = command;
+        });
+      }
       let timer: number;
       for (const button of document.querySelectorAll<HTMLButtonElement>(
         "button[data-copy]",
@@ -120,7 +166,7 @@ const modes = [
   article {
     border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
     border-radius: 16px;
-    background: var(--color-background);
+    background: var(--ikura-hamu-background);
     padding: 8px;
   }
   .sample {
@@ -166,6 +212,56 @@ const modes = [
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr));
     }
   }
+  .install [role="group"] {
+    display: flex;
+    gap: 4px;
+  }
+  .install button {
+    cursor: pointer;
+    border-radius: 9px;
+    padding: 8px 14px;
+    font: 14px monospace;
+  }
+  .install button:hover,
+  .install [aria-pressed="true"] {
+    background: color-mix(
+      in srgb,
+      var(--ikura-hamu-secondary) 16%,
+      transparent
+    );
+  }
+  .install [aria-pressed="true"] {
+    font-weight: bold;
+  }
+  #install-copy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    margin-top: 8px;
+    text-align: left;
+    background: color-mix(in srgb, currentColor 6%, transparent);
+    padding: 14px;
+  }
+  #install-copy:hover {
+    outline: 1px solid var(--ikura-hamu-secondary);
+  }
+  #install-copy code {
+    font: inherit;
+    background: none;
+    padding: 0;
+    color: inherit;
+  }
+  @media (max-width: 440px) {
+    .install button {
+      padding: 8px;
+      font-size: 12px;
+    }
+    #install-copy {
+      padding: 12px 6px;
+    }
+  }
   span {
     width: 16px;
     height: 16px;
@@ -181,8 +277,8 @@ const modes = [
     max-width: 90%;
     padding: 10px 16px;
     border-radius: 12px;
-    color: var(--color-ink);
-    background: var(--color-accent);
+    color: var(--ikura-hamu-ink);
+    background: var(--ikura-hamu-accent);
     box-shadow: var(--shadow-card);
   }
 </style>

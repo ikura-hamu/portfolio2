@@ -22,7 +22,7 @@
 
 /** An opaque surface for sticky bars, matching the page background. */
 .admin-surface {
-  background-color: var(--color-background);
+  background-color: var(--ikura-hamu-background);
 }
 
 /** Borders and dividers that follow the theme without a dark: variant. */

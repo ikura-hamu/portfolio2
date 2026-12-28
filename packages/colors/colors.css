@@ -1,0 +1,15 @@
+/* Generated from index.js */
+:root {
+  --ikura-hamu-primary: #0075c2;
+  --ikura-hamu-secondary: #00b1ff;
+  --ikura-hamu-tertiary: #e6f4f1;
+  --ikura-hamu-accent: #eee8a9;
+  --ikura-hamu-ink: #0d0d0d;
+  --ikura-hamu-background: #f8fcfb;
+  --ikura-hamu-foreground: #0d0d0d;
+}
+
+:root[data-theme="dark"] {
+  --ikura-hamu-background: #011627;
+  --ikura-hamu-foreground: #f4f7fb;
+}

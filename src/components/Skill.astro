@@ -16,7 +16,7 @@ const skills = await getCollection(
         href={portfolioUrl(id)}
         class="skill-card rounded-md flex min-w-60 max-w-full"
       >
-        <div class="grid p-s2 items-center bg-secondary/20 rounded-md">
+        <div class="grid p-s2 items-center bg-ikura-hamu-secondary/20 rounded-md">
           <Icon name={skill.icon} size={60} />
         </div>
         <div class="m-s2 flex flex-col gap-s2">
@@ -36,6 +36,10 @@ const skills = await getCollection(
   }
   .skill-card:hover,
   .skill-card:focus-visible {
-    background: color-mix(in srgb, var(--color-secondary) 20%, transparent);
+    background: color-mix(
+      in srgb,
+      var(--ikura-hamu-secondary) 20%,
+      transparent
+    );
   }
 </style>

@@ -221,7 +221,7 @@ watch(
       <p v-if="rawError" class="text-sm text-red-600">{{ rawError }}</p>
       <button
         type="button"
-        class="self-start rounded bg-primary px-3 py-1 text-sm text-white"
+        class="self-start rounded bg-ikura-hamu-primary px-3 py-1 text-sm text-white"
         @click="applyRaw"
       >
         YAML を反映
@@ -319,7 +319,7 @@ watch(
           <span
             v-for="tag in tags"
             :key="tag"
-            class="flex items-center gap-1 rounded bg-primary/10 px-2 py-1 text-xs"
+            class="flex items-center gap-1 rounded bg-ikura-hamu-primary/10 px-2 py-1 text-xs"
           >
             #{{ tag }}
             <button type="button" class="opacity-60" @click="removeTag(tag)">
@@ -397,7 +397,7 @@ watch(
           <div class="flex gap-2">
             <button
               type="button"
-              class="rounded bg-primary px-3 py-1 text-xs text-white"
+              class="rounded bg-ikura-hamu-primary px-3 py-1 text-xs text-white"
               @click="confirmHeroUpload"
             >
               追加

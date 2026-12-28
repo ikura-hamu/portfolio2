@@ -171,15 +171,15 @@ const viewHeight = root
   .graph-scroll {
     --graph-background: color-mix(
       in srgb,
-      var(--color-secondary) 12%,
-      var(--color-background)
+      var(--ikura-hamu-secondary) 12%,
+      var(--ikura-hamu-background)
     );
     display: block;
     position: relative;
     width: 100%;
     margin-inline: auto;
     overflow-x: auto;
-    border: 1px solid var(--color-secondary);
+    border: 1px solid var(--ikura-hamu-secondary);
     border-radius: 16px;
     background-color: var(--graph-background);
   }
@@ -221,15 +221,15 @@ const viewHeight = root
     min-width: 32px;
     min-height: 32px;
     padding-inline: 6px;
-    border: 1px solid var(--color-secondary);
+    border: 1px solid var(--ikura-hamu-secondary);
     border-radius: 6px;
-    background: var(--color-background);
+    background: var(--ikura-hamu-background);
     color: inherit;
     font-size: 13px;
     cursor: pointer;
   }
   line {
-    stroke: var(--color-secondary);
+    stroke: var(--ikura-hamu-secondary);
     stroke-width: 2;
   }
   .node {
@@ -256,7 +256,7 @@ const viewHeight = root
     width: var(--node-size);
     height: var(--node-size);
     flex: none;
-    background: var(--color-background);
+    background: var(--ikura-hamu-background);
     border: 2px solid currentColor;
     color: var(--node-color);
   }
@@ -270,7 +270,7 @@ const viewHeight = root
     text-decoration: none;
   }
   a.skills {
-    --node-color: var(--color-primary);
+    --node-color: var(--ikura-hamu-primary);
   }
   a.products {
     --node-color: #16856e;

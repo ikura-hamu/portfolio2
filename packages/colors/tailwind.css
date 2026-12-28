@@ -1,0 +1,12 @@
+/* Generated from index.js */
+@import "./colors.css";
+
+@theme inline {
+  --color-ikura-hamu-primary: var(--ikura-hamu-primary);
+  --color-ikura-hamu-secondary: var(--ikura-hamu-secondary);
+  --color-ikura-hamu-tertiary: var(--ikura-hamu-tertiary);
+  --color-ikura-hamu-accent: var(--ikura-hamu-accent);
+  --color-ikura-hamu-ink: var(--ikura-hamu-ink);
+  --color-ikura-hamu-background: var(--ikura-hamu-background);
+  --color-ikura-hamu-foreground: var(--ikura-hamu-foreground);
+}

@@ -1,0 +1,284 @@
+---
+import { Icon } from "astro-icon/components";
+import { name as packageName } from "../../packages/colors/package.json";
+import ColorCopy from "@/components/ColorCopy.astro";
+import BaseHead from "@/components/BaseHead.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { SITE_TITLE } from "@/consts";
+import { shared, light, dark } from "../../packages/colors";
+
+const managers = ["pnpm", "npm", "yarn", "bun"];
+const command = (manager: string) =>
+  `${manager} ${manager === "npm" ? "install" : "add"} ${packageName}`;
+const modes = [
+  { name: "Light", palette: light },
+  { name: "Dark", palette: dark },
+];
+---
+
+<!doctype html>
+<html lang="ja-JP">
+  <head>
+    <BaseHead
+      title={`Colors | ${SITE_TITLE}`}
+      description="サイトの配色を確認し、カラーコードやCSS変数をコピーできます。"
+    />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <div>
+        <h1>Colors</h1>
+        <p>カラーコードを押すと HEX 値を、CSS を押すと変数をコピーできます。</p>
+      </div>
+      <section>
+        <h2>共通カラー</h2>
+        <div class="swatches">
+          {Object.entries(shared).map(([key, hex]) => (
+            <article>
+              <div class="sample" style={{ backgroundColor: hex }}></div>
+              <strong>{key}</strong>
+              <ColorCopy name={key} hex={hex} />
+            </article>
+          ))}
+        </div>
+      </section>
+      <section>
+        <h2>背景と文字</h2>
+        <div class="modes">
+          {modes.map(({ name, palette }) => (
+            <article
+              style={{
+                backgroundColor: palette.background,
+                color: palette.foreground,
+              }}
+            >
+              <strong>{name}</strong>
+              {(["background", "foreground"] as const).map((key) => (
+                <div class="row">
+                  <div class="label">
+                    <span style={{ backgroundColor: palette[key] }}></span>
+                    {key}
+                  </div>
+                  <ColorCopy name={key} hex={palette[key]} />
+                </div>
+              ))}
+            </article>
+          ))}
+        </div>
+      </section>
+      <section>
+        <h2>インストール</h2>
+        <article class="install">
+          <div role="group" aria-label="パッケージマネージャー">
+            {managers.map((manager, index) => (
+              <button
+                data-command={command(manager)}
+                aria-pressed={index === 0 ? "true" : "false"}
+              >
+                {manager}
+              </button>
+            ))}
+          </div>
+          <button
+            id="install-copy"
+            data-copy={command(managers[0])}
+            aria-label="インストールコマンドをコピー"
+          >
+            <code>{command(managers[0])}</code>
+            <Icon
+              name="ri:file-copy-line"
+              width={18}
+              height={18}
+              aria-hidden="true"
+            />
+          </button>
+        </article>
+      </section>
+      <div role="status" id="copy-status"></div>
+    </main>
+    <Footer />
+    <script>
+      const status = document.querySelector("#copy-status")!;
+      const install =
+        document.querySelector<HTMLButtonElement>("#install-copy")!;
+      const managers =
+        document.querySelectorAll<HTMLButtonElement>("[data-command]");
+      for (const manager of managers) {
+        manager.addEventListener("click", () => {
+          for (const other of managers)
+            other.setAttribute("aria-pressed", String(other === manager));
+          const command = manager.dataset.command!;
+          install.dataset.copy = command;
+          install.querySelector("code")!.textContent = command;
+        });
+      }
+      let timer: number;
+      for (const button of document.querySelectorAll<HTMLButtonElement>(
+        "button[data-copy]",
+      )) {
+        button.addEventListener("click", async () => {
+          const value = button.dataset.copy!;
+          try {
+            await navigator.clipboard.writeText(value);
+            status.textContent = value + " をコピーしました";
+          } catch {
+            window.prompt("選択してコピーしてください", value);
+          }
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => (status.textContent = ""), 2200);
+        });
+      }
+    </script>
+  </body>
+</html>
+<style>
+  main {
+    gap: 32px;
+  }
+  h1,
+  h2 {
+    border: 0;
+    letter-spacing: -0.035em;
+    margin: 0 0 12px;
+  }
+  h1 {
+    line-height: 1.1;
+  }
+  h2 {
+    font-size: 1.12rem;
+  }
+  p {
+    font-size: 0.9rem;
+  }
+  .swatches,
+  .modes {
+    display: grid;
+    gap: 12px;
+  }
+  .swatches {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .modes {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+  article {
+    border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+    border-radius: 16px;
+    background: var(--ikura-hamu-background);
+    padding: 8px;
+  }
+  .sample {
+    height: 104px;
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 6%);
+  }
+  strong {
+    display: block;
+    margin: 8px 5px 4px;
+    text-transform: capitalize;
+  }
+  .modes article {
+    padding: 16px 20px;
+  }
+  .modes strong {
+    font-size: 1.6rem;
+    letter-spacing: -0.03em;
+    margin: 0 0 16px;
+  }
+  .row,
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .row {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border-top: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+    padding: 8px 0;
+  }
+  .label {
+    font-size: 14px;
+  }
+  @media (max-width: 830px) {
+    .swatches {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 540px) {
+    .swatches {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr));
+    }
+  }
+  .install [role="group"] {
+    display: flex;
+    gap: 4px;
+  }
+  .install button {
+    cursor: pointer;
+    border-radius: 9px;
+    padding: 8px 14px;
+    font: 14px monospace;
+  }
+  .install button:hover,
+  .install [aria-pressed="true"] {
+    background: color-mix(
+      in srgb,
+      var(--ikura-hamu-secondary) 16%,
+      transparent
+    );
+  }
+  .install [aria-pressed="true"] {
+    font-weight: bold;
+  }
+  #install-copy {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    margin-top: 8px;
+    text-align: left;
+    background: color-mix(in srgb, currentColor 6%, transparent);
+    padding: 14px;
+  }
+  #install-copy:hover {
+    outline: 1px solid var(--ikura-hamu-secondary);
+  }
+  #install-copy code {
+    font: inherit;
+    background: none;
+    padding: 0;
+    color: inherit;
+  }
+  @media (max-width: 440px) {
+    .install button {
+      padding: 8px;
+      font-size: 12px;
+    }
+    #install-copy {
+      padding: 12px 6px;
+    }
+  }
+  span {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+  }
+  #copy-status:not(:empty) {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: var(--ikura-hamu-ink);
+    background: var(--ikura-hamu-accent);
+    box-shadow: var(--shadow-card);
+  }
+</style>

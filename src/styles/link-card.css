@@ -1,9 +1,9 @@
 .remark-link-card-plus__container {
   max-width: 100%;
   overflow: hidden;
-  border: 2px solid var(--color-primary);
+  border: 2px solid var(--ikura-hamu-primary);
   border-radius: 8px;
-  background: var(--color-background);
+  background: var(--ikura-hamu-background);
   transition:
     box-shadow 0.3s ease,
     transform 0.3s ease;

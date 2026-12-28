@@ -1,0 +1,33 @@
+{
+  "name": "@ikura-hamu/colors",
+  "version": "0.1.0",
+  "description": "Light and dark color tokens for ikura-hamu's portfolio",
+  "type": "module",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./colors.css": "./colors.css",
+    "./tailwind.css": "./tailwind.css"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "colors.css",
+    "tailwind.css"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ikura-hamu/portfolio2.git",
+    "directory": "packages/colors"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "prepack": "node build.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

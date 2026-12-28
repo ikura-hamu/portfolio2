@@ -7,10 +7,12 @@
 @import "./link-card.css";
 
 @theme {
-  --color-primary: #0f71f2;
-  --color-secondary: #a0a8df;
-  --color-background: #e6f4f1;
+  --color-primary: #0075c2;
+  --color-secondary: #00b1ff;
+  --color-tertiary: #e6f4f1;
+  --color-background: #f8fcfb;
   --color-accent: #eee8a9;
+  --color-ink: #0d0d0d;
   --spacing-s1: 4px;
   --spacing-s2: 8px;
   --spacing-s3: 12px;
@@ -26,8 +28,12 @@ html {
 }
 
 html[data-theme="dark"] {
-  --color-secondary: #c7d2fe;
   --color-background: #011627;
+  --background-start: color-mix(
+    in srgb,
+    var(--color-secondary) 12%,
+    var(--color-background)
+  );
   --shadow-card:
     0 2px 6px rgb(0 0 0 / 25%), 0 8px 24px rgb(0 0 0 / 33%),
     0 16px 32px rgb(0 0 0 / 33%);
@@ -36,6 +42,7 @@ html[data-theme="dark"] {
 }
 
 :root {
+  --background-start: var(--color-tertiary);
   --shadow-card:
     0 2px 6px rgb(82 96 107 / 20%), 0 8px 24px rgb(82 96 107 / 25%),
     0 16px 32px rgb(82 96 107 / 25%);
@@ -46,16 +53,13 @@ body {
   margin: 0;
   padding: 0;
   text-align: left;
-  background: linear-gradient(
-      color-mix(in srgb, var(--color-secondary) 12%, var(--color-background)),
-      var(--color-background)
-    )
+  background: linear-gradient(var(--background-start), var(--color-background))
     no-repeat;
   background-size: 100% 600px;
   background-color: var(--color-background);
   word-wrap: break-word;
   overflow-wrap: break-word;
-  color: #0d0d0d;
+  color: var(--color-ink);
   font-size: 16px;
   line-height: 1.7;
   transition:
@@ -68,7 +72,7 @@ html[data-theme="dark"] body {
 }
 
 ::selection {
-  color: #0d0d0d;
+  color: var(--color-ink);
   background: var(--color-accent);
 }
 main {

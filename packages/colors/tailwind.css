@@ -1,0 +1,15 @@
+/* Generated from index.js */
+@theme static {
+  --color-primary: #0075c2;
+  --color-secondary: #00b1ff;
+  --color-tertiary: #e6f4f1;
+  --color-accent: #eee8a9;
+  --color-ink: #0d0d0d;
+  --color-background: #f8fcfb;
+  --color-foreground: #0d0d0d;
+}
+
+:root[data-theme="dark"] {
+  --color-background: #011627;
+  --color-foreground: #f4f7fb;
+}

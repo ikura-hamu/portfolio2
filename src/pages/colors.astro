@@ -1,0 +1,153 @@
+---
+import BaseHead from "@/components/BaseHead.astro";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { SITE_TITLE } from "@/consts";
+import { shared, light, dark } from "../../packages/colors";
+
+const modes = [
+  { name: "Light", palette: light },
+  { name: "Dark", palette: dark },
+];
+---
+
+<!doctype html>
+<html lang="ja-JP">
+  <head>
+    <BaseHead
+      title={`Colors | ${SITE_TITLE}`}
+      description="サイトの配色を確認し、カラーコードやCSS変数をコピーできます。"
+    />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <div>
+        <h1>Colors</h1>
+        <p>
+          このサイトで使っている色です。カラーコードまたは CSS
+          変数を押すとコピーできます。
+        </p>
+      </div>
+      <section>
+        <h2>共通カラー</h2>
+        <div class="swatches">
+          {Object.entries(shared).map(([key, hex]) => (
+            <article>
+              <div class="sample" style={{ backgroundColor: hex }}></div>
+              <strong>{key}</strong>
+              <button data-copy>{hex}</button>
+              <button data-copy>var(--color-{key})</button>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section>
+        <h2>背景と文字</h2>
+        <div class="modes">
+          {modes.map(({ name, palette }) => (
+            <article
+              style={{
+                backgroundColor: palette.background,
+                color: palette.foreground,
+              }}
+            >
+              <strong>{name}</strong>
+              {(["background", "foreground"] as const).map((key) => (
+                <div class="row">
+                  <button data-copy>
+                    <span style={{ backgroundColor: palette[key] }}></span>
+                    {palette[key]}
+                  </button>
+                  <button data-copy>var(--color-{key})</button>
+                </div>
+              ))}
+            </article>
+          ))}
+        </div>
+      </section>
+      <div role="status" id="copy-status"></div>
+    </main>
+    <Footer />
+    <script>
+      const status = document.querySelector("#copy-status")!;
+      let timer: number;
+      for (const button of document.querySelectorAll("button[data-copy]")) {
+        button.addEventListener("click", async () => {
+          const value = button.textContent.trim();
+          try {
+            await navigator.clipboard.writeText(value);
+            status.textContent = value + " をコピーしました";
+          } catch {
+            window.prompt("選択してコピーしてください", value);
+          }
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => (status.textContent = ""), 2200);
+        });
+      }
+    </script>
+  </body>
+</html>
+<style>
+  .swatches,
+  .modes {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  }
+  .modes {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  }
+  article {
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 16px;
+  }
+  .sample {
+    height: 112px;
+    margin: -16px -16px 12px;
+    border-bottom: 1px solid rgb(0 0 0 / 10%);
+  }
+  strong {
+    font-size: 1.25rem;
+  }
+  .modes strong {
+    font-size: 2rem;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 14px/2.5 monospace;
+    cursor: pointer;
+  }
+  button:hover,
+  button:focus-visible {
+    text-decoration: underline;
+  }
+  span {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+  }
+  #copy-status:not(:empty) {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: var(--color-ink);
+    background: var(--color-accent);
+    box-shadow: var(--shadow-card);
+  }
+</style>

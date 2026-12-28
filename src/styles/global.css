@@ -6,13 +6,9 @@
 @import "tailwindcss";
 @import "./link-card.css";
 
+@import "../../packages/colors/tailwind.css";
+
 @theme {
-  --color-primary: #0075c2;
-  --color-secondary: #00b1ff;
-  --color-tertiary: #e6f4f1;
-  --color-background: #f8fcfb;
-  --color-accent: #eee8a9;
-  --color-ink: #0d0d0d;
   --spacing-s1: 4px;
   --spacing-s2: 8px;
   --spacing-s3: 12px;
@@ -28,7 +24,6 @@ html {
 }
 
 html[data-theme="dark"] {
-  --color-background: #011627;
   --background-start: color-mix(
     in srgb,
     var(--color-secondary) 12%,
@@ -59,16 +54,12 @@ body {
   background-color: var(--color-background);
   word-wrap: break-word;
   overflow-wrap: break-word;
-  color: var(--color-ink);
+  color: var(--color-foreground);
   font-size: 16px;
   line-height: 1.7;
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
-}
-
-html[data-theme="dark"] body {
-  color: #f4f7fb;
 }
 
 ::selection {

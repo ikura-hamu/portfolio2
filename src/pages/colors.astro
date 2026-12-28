@@ -1,4 +1,5 @@
 ---
+import ColorCopy from "@/components/ColorCopy.astro";
 import BaseHead from "@/components/BaseHead.astro";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
@@ -24,10 +25,7 @@ const modes = [
     <main>
       <div>
         <h1>Colors</h1>
-        <p>
-          このサイトで使っている色です。カラーコードまたは CSS
-          変数を押すとコピーできます。
-        </p>
+        <p>カラーコードを押すと HEX 値を、CSS を押すと変数をコピーできます。</p>
       </div>
       <section>
         <h2>共通カラー</h2>
@@ -36,8 +34,7 @@ const modes = [
             <article>
               <div class="sample" style={{ backgroundColor: hex }}></div>
               <strong>{key}</strong>
-              <button data-copy>{hex}</button>
-              <button data-copy>var(--color-{key})</button>
+              <ColorCopy name={key} hex={hex} />
             </article>
           ))}
         </div>
@@ -55,11 +52,11 @@ const modes = [
               <strong>{name}</strong>
               {(["background", "foreground"] as const).map((key) => (
                 <div class="row">
-                  <button data-copy>
+                  <div class="label">
                     <span style={{ backgroundColor: palette[key] }}></span>
-                    {palette[key]}
-                  </button>
-                  <button data-copy>var(--color-{key})</button>
+                    {key}
+                  </div>
+                  <ColorCopy name={key} hex={palette[key]} />
                 </div>
               ))}
             </article>
@@ -72,9 +69,11 @@ const modes = [
     <script>
       const status = document.querySelector("#copy-status")!;
       let timer: number;
-      for (const button of document.querySelectorAll("button[data-copy]")) {
+      for (const button of document.querySelectorAll<HTMLButtonElement>(
+        "button[data-copy]",
+      )) {
         button.addEventListener("click", async () => {
-          const value = button.textContent.trim();
+          const value = button.dataset.copy!;
           try {
             await navigator.clipboard.writeText(value);
             status.textContent = value + " をコピーしました";
@@ -89,47 +88,83 @@ const modes = [
   </body>
 </html>
 <style>
+  main {
+    gap: 32px;
+  }
+  h1,
+  h2 {
+    border: 0;
+    letter-spacing: -0.035em;
+    margin: 0 0 12px;
+  }
+  h1 {
+    line-height: 1.1;
+  }
+  h2 {
+    font-size: 1.12rem;
+  }
+  p {
+    font-size: 0.9rem;
+  }
   .swatches,
   .modes {
     display: grid;
     gap: 12px;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  }
+  .swatches {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
   .modes {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   }
   article {
-    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
     border-radius: 16px;
-    overflow: hidden;
-    padding: 16px;
+    background: var(--color-background);
+    padding: 8px;
   }
   .sample {
-    height: 112px;
-    margin: -16px -16px 12px;
-    border-bottom: 1px solid rgb(0 0 0 / 10%);
+    height: 104px;
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 6%);
   }
   strong {
-    font-size: 1.25rem;
+    display: block;
+    margin: 8px 5px 4px;
+    text-transform: capitalize;
+  }
+  .modes article {
+    padding: 16px 20px;
   }
   .modes strong {
-    font-size: 2rem;
+    font-size: 1.6rem;
+    letter-spacing: -0.03em;
+    margin: 0 0 16px;
   }
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-  }
-  button {
+  .row,
+  .label {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font: 14px/2.5 monospace;
-    cursor: pointer;
+    gap: 10px;
   }
-  button:hover,
-  button:focus-visible {
-    text-decoration: underline;
+  .row {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border-top: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+    padding: 8px 0;
+  }
+  .label {
+    font-size: 14px;
+  }
+  @media (max-width: 830px) {
+    .swatches {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 540px) {
+    .swatches {
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr));
+    }
   }
   span {
     width: 16px;

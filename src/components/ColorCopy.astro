@@ -1,0 +1,55 @@
+---
+import { Icon } from "astro-icon/components";
+interface Props {
+  name: string;
+  hex: string;
+}
+const { name, hex } = Astro.props;
+const variable = `var(--color-${name})`;
+---
+
+<div class="actions">
+  <button
+    data-copy={hex}
+    aria-label={`${name} の ${hex} をコピー`}
+    title="HEX をコピー"
+  >
+    {hex}
+    <Icon name="ri:file-copy-line" width={16} height={16} aria-hidden="true" />
+  </button>
+  <button
+    data-copy={variable}
+    aria-label={`${variable} をコピー`}
+    title={`${variable} をコピー`}
+  >
+    CSS
+  </button>
+</div>
+<style>
+  .actions,
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  button {
+    cursor: pointer;
+    border-radius: 7px;
+    min-height: 36px;
+    padding: 0 4px;
+    font: 13px monospace;
+  }
+  button:first-child {
+    flex: 1;
+  }
+  button:last-child {
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    background: color-mix(in srgb, currentColor 6%, transparent);
+  }
+  button:hover,
+  button:focus-visible {
+    background: color-mix(in srgb, currentColor 14%, transparent);
+  }
+</style>

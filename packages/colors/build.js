@@ -1,5 +1,5 @@
 import { writeFileSync } from "node:fs";
-import { light, dark } from "./index.js";
+import { shared, light, dark } from "./index.js";
 
 function block(selector, palette) {
   const declarations = Object.entries(palette)
@@ -24,3 +24,14 @@ for (const [file, selector] of [
       block(':root[data-theme="dark"]', overrides),
   );
 }
+
+const types = Object.entries({ shared, light, dark }).map(([name, colors]) => {
+  const fields = Object.entries(colors).map(
+    ([key, value]) => `  readonly ${key}: "${value}";`,
+  );
+  return `export declare const ${name}: {\n${fields.join("\n")}\n};`;
+});
+writeFileSync(
+  new URL("index.d.ts", import.meta.url),
+  "// Generated from index.js\n" + types.join("\n\n") + "\n",
+);

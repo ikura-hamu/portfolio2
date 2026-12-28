@@ -31,7 +31,9 @@ import { shared, light, dark } from "@ikura-hamu/colors";
 console.log(shared.primary, light.background, dark.foreground);
 ```
 
+型定義を同梱しています。例えば light.primary の型は文字列リテラル `"#0075c2"` です。
+
 ## 更新と公開
 
-このディレクトリで index.js を編集し、npm run build で両方の CSS を再生成してコミットします。
+このディレクトリで index.js を編集し、npm run build で両方の CSS と型定義を再生成してコミットします。
 npm のスコープへの公開権限を持つアカウントで npm login し、バージョンを確認して npm publish --access public を実行します。

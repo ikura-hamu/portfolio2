@@ -384,7 +384,7 @@ watch(
         🖼
       </button>
     </div>
-    <div ref="host" :class="dragging ? 'ring-2 ring-primary ring-inset' : ''" />
+    <div ref="host" :class="dragging ? 'ring-2 ring-ikura-hamu-primary ring-inset' : ''" />
   </div>
 </template>
 

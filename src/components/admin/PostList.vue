@@ -247,7 +247,7 @@ onBeforeUnmount(() => {
       </button>
       <button
         type="button"
-        class="rounded bg-primary px-3 py-1 text-sm text-white"
+        class="rounded bg-ikura-hamu-primary px-3 py-1 text-sm text-white"
         @click="router.push('/admin/new')"
       >
         新規記事

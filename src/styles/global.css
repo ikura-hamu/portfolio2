@@ -6,18 +6,7 @@
 @import "tailwindcss";
 @import "./link-card.css";
 
-@import "../../packages/colors/colors.css";
-
-/* Keep the portfolio’s existing utility names local to this app. */
-@theme inline {
-  --color-primary: var(--ikura-hamu-primary);
-  --color-secondary: var(--ikura-hamu-secondary);
-  --color-tertiary: var(--ikura-hamu-tertiary);
-  --color-background: var(--ikura-hamu-background);
-  --color-foreground: var(--ikura-hamu-foreground);
-  --color-ink: var(--ikura-hamu-ink);
-  --color-accent: var(--ikura-hamu-accent);
-}
+@import "../../packages/colors/tailwind.css";
 
 @theme {
   --spacing-s1: 4px;

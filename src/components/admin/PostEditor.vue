@@ -627,7 +627,7 @@ onBeforeUnmount(() => {
         </button>
         <button
           type="button"
-          class="rounded bg-primary px-3 py-1 text-sm text-white disabled:opacity-50"
+          class="rounded bg-ikura-hamu-primary px-3 py-1 text-sm text-white disabled:opacity-50"
           :disabled="!canSave"
           @click="save(false)"
         >
@@ -677,7 +677,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="flex-1 rounded px-2 py-1 text-sm"
-          :class="tab === 'body' ? 'bg-primary text-white' : ''"
+          :class="tab === 'body' ? 'bg-ikura-hamu-primary text-white' : ''"
           @click="tab = 'body'"
         >
           本文
@@ -687,7 +687,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="flex-1 rounded px-2 py-1 text-sm md:hidden"
-          :class="tab === 'preview' ? 'bg-primary text-white' : ''"
+          :class="tab === 'preview' ? 'bg-ikura-hamu-primary text-white' : ''"
           @click="tab = 'preview'"
         >
           プレビュー
@@ -695,7 +695,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           class="flex-1 rounded px-2 py-1 text-sm"
-          :class="tab === 'meta' ? 'bg-primary text-white' : ''"
+          :class="tab === 'meta' ? 'bg-ikura-hamu-primary text-white' : ''"
           @click="tab = 'meta'"
         >
           メタデータ
